@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flawless AI Clone</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">FLAWLESS <span>AESTHETIC CLINIC</span></div>
+    <div class="tag">Voice studio</div>
+  </header>
+  <main>
+    <p class="eyebrow">Creative workspace</p>
+    <h1>Flawless AI Clone</h1>
+    <p class="intro">Create a reusable voice from an authorized recording and turn your reel scripts into voiceovers.</p>
+    <p id="config" class="notice" role="status">Checking local configuration…</p>
+    <section class="card">
+      <div class="step">01 / Voice sample</div>
+      <h2>Clone a voice</h2>
+      <form id="clone-form">
+        <label for="sample">Audio recording</label>
+        <input id="sample" type="file" accept=".wav,.mp3,.m4a,audio/*" required>
+        <p class="hint">Choose a clear recording in WAV, MP3 or M4A format, up to 15 MB.</p>
+        <label for="voice-title">Voice title</label>
+        <input id="voice-title" value="Flawless Clinic Voice" maxlength="120" required>
+        <label class="consent"><input id="consent" type="checkbox" required> I own this voice or have permission to clone it and send the recording to Medux.</label>
+        <button type="submit">Upload and clone voice</button>
+      </form>
+      <p id="clone-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card">
+      <div class="step">02 / Presenter</div>
+      <h2>Create an avatar</h2>
+      <form id="avatar-form">
+        <label for="portrait">Portrait</label>
+        <input id="portrait" type="file" accept=".jpg,.jpeg,.png,image/*" required>
+        <p class="hint">Choose a clear JPG or PNG portrait, up to 15 MB.</p>
+        <label class="consent"><input id="avatar-consent" type="checkbox" required> I have permission to send this portrait to Medux and create an avatar.</label>
+        <button type="submit">Upload and create avatar</button>
+      </form>
+      <p id="avatar-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card">
+      <div class="step">03 / Voiceover</div>
+      <h2>Generate a reel voiceover</h2>
+      <form id="speech-form">
+        <label for="voice-id">Medux voice asset ID</label>
+        <input id="voice-id" placeholder="Enter an existing voice ID or create one above" required>
+        <label for="script">Script</label>
+        <textarea id="script" rows="6" maxlength="10000" required>Curious about dermal fillers? At Flawless, we start with a consultation to discuss your goals and whether filler is right for you. Ask us about the options, risks and aftercare.</textarea>
+        <button type="submit">Generate voiceover</button>
+      </form>
+      <p id="speech-status" class="status" role="status" aria-live="polite"></p>
+      <audio id="player" controls hidden></audio>
+      <a id="download" hidden target="_blank" rel="noopener noreferrer">Open generated audio</a>
+    </section>
+    <section class="card">
+      <div class="step">04 / Reel</div>
+      <h2>Generate a presenter video</h2>
+      <form id="video-form">
+        <label for="avatar-id">Medux avatar asset ID</label>
+        <input id="avatar-id" placeholder="Enter an existing avatar ID or create one above" required>
+        <p class="hint">Uses the voice asset ID and script from the voiceover section. Output is vertical 9:16.</p>
+        <button type="submit">Generate video</button>
+      </form>
+      <p id="video-status" class="status" role="status" aria-live="polite"></p>
+      <video id="video-player" controls playsinline hidden></video>
+      <a id="video-download" hidden target="_blank" rel="noopener noreferrer">Open generated video</a>
+    </section>
+  </main>
+  <footer>Flawless Aesthetic Clinic · Voice studio</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

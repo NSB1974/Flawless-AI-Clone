@@ -1,0 +1,13 @@
+.env*
+!.env.example
+node_modules/
+*.log
+.DS_Store
+uploads/
+outputs/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.heic

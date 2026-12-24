@@ -1,0 +1,12 @@
+{
+  "name": "flawless-ai-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local voice clone and voiceover workspace for Flawless Aesthetic Clinic",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/server.mjs",
+    "test": "node --test"
+  }
+}
